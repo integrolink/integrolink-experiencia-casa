@@ -36,43 +36,35 @@ const icon = (name, size = 20) => `<svg width="${size}" height="${size}" viewBox
 const bubble = (name, tone = '') => `<span class="icon-bubble ${tone}">${icon(name)}</span>`;
 
 const rooms = [
-  {id:'sala',name:'Sala',icon:'sofa',floor:0}, {id:'cozinha',name:'Cozinha',icon:'cozinha',floor:0},
-  {id:'escritorio',name:'Escritório',icon:'computador',floor:0}, {id:'entrada',name:'Entrada',icon:'porta',floor:0},
-  {id:'garagem',name:'Garagem',icon:'carro',floor:0}, {id:'tecnica',name:'Lavandaria e técnica',icon:'ferramenta',floor:0},
+  {id:'sala',name:'Sala',icon:'sofa',floor:0}, {id:'entrada',name:'Entrada',icon:'porta',floor:0},
+  {id:'garagem',name:'Garagem',icon:'carro',floor:0},
   {id:'suite',name:'Suite',icon:'cama',floor:1}, {id:'quarto',name:'Quarto',icon:'noite',floor:1},
-  {id:'banho',name:'Casa de banho',icon:'banho',floor:1},
   {id:'exterior',name:'Jardim',icon:'flor',floor:'ext'}, {id:'piscina',name:'Piscina',icon:'piscina',floor:'ext'},
 ];
 const floors = [[0,'Rés-do-chão'],[1,'1.º andar'],['ext','Exterior']];
 // g indica o género e número da palavra, para escrever "Ligada", "Abertos", etc.
+// room:null = equipamento que existe na casa mas não aparece na app (usado por cenários e automatizações).
 const devices = [
   {id:'sala-luz',name:'Luz da sala',room:'sala',type:'light',icon:'luz',g:'f',initial:true},
   {id:'rgb',name:'Fita LED ambiente',room:'sala',type:'light',icon:'luz',g:'f',initial:false,colors:'color'},
-  {id:'sala-estore',name:'Estores da sala',room:'sala',type:'cover',icon:'estore',g:'mp',initial:true},
+  {id:'sala-estore',name:'Estores da sala',short:'Estores',room:'sala',type:'cover',icon:'estore',g:'mp',initial:true},
   {id:'tv',name:'Televisão',room:'sala',type:'switch',icon:'tv',g:'f',initial:false},
-  {id:'clima',name:'Ar condicionado',room:'sala',type:'climate',icon:'temperatura',g:'m',initial:false,min:16,max:28,target:22,now:'24,1 °C na sala'},
-  {id:'cozinha-luz',name:'Luz da cozinha',room:'cozinha',type:'light',icon:'luz',g:'f',initial:true},
-  {id:'office-luz',name:'Luz do escritório',room:'escritorio',type:'light',icon:'luz',g:'f',initial:false},
+  {id:'cozinha-luz',name:'Luz da cozinha',room:null,type:'light',icon:'luz',g:'f',initial:true},
   {id:'entrada-luz',name:'Luz da entrada',room:'entrada',type:'light',icon:'luz',g:'f',initial:false},
-  {id:'fechadura',name:'Fechadura da porta',room:'entrada',type:'lock',icon:'cadeado',g:'f',initial:true},
+  {id:'fechadura',name:'Fechadura da porta',room:null,type:'lock',icon:'cadeado',g:'f',initial:true},
   {id:'garagem-luz',name:'Luz da garagem',room:'garagem',type:'light',icon:'luz',g:'f',initial:false},
   {id:'portao',name:'Portão da garagem',room:'garagem',type:'cover',icon:'carro',g:'m',initial:false},
-  {id:'carregador',name:'Carregador elétrico',room:'garagem',type:'switch',icon:'energia',g:'m',initial:true},
-  {id:'tecnica-luz',name:'Luz da lavandaria',room:'tecnica',type:'light',icon:'luz',g:'f',initial:false},
-  {id:'solar',name:'Produção fotovoltaica',room:'tecnica',type:'info',icon:'sol'},
-  {id:'bateria',name:'Bateria doméstica',room:'tecnica',type:'info',icon:'bateria'},
-  {id:'valvula',name:'Válvula de água',room:'tecnica',type:'valve',icon:'valvula',g:'f',initial:true},
+  {id:'carregador',name:'Carregador do carro',room:'garagem',type:'switch',icon:'energia',g:'m',initial:true},
+  {id:'valvula',name:'Válvula de água',room:null,type:'valve',icon:'valvula',g:'f',initial:true},
   {id:'suite-luz',name:'Luz da suite',room:'suite',type:'light',icon:'luz',g:'f',initial:false},
   {id:'suite-estore',name:'Estore da suite',room:'suite',type:'cover',icon:'estore',g:'m',initial:true},
-  {id:'clima-suite',name:'Ar condicionado da suite',room:'suite',type:'climate',icon:'temperatura',g:'m',initial:false,min:16,max:28,target:21,now:'23,2 °C na suite'},
   {id:'quarto-luz',name:'Luz do quarto',room:'quarto',type:'light',icon:'luz',g:'f',initial:false},
   {id:'quarto-estore',name:'Estore do quarto',room:'quarto',type:'cover',icon:'estore',g:'m',initial:true},
-  {id:'banho-luz',name:'Luz da casa de banho',room:'banho',type:'light',icon:'luz',g:'f',initial:false},
-  {id:'exterior-luz',name:'Iluminação do jardim',room:'exterior',type:'light',icon:'luz',g:'f',initial:false},
+  {id:'exterior-luz',name:'Luzes do jardim',room:'exterior',type:'light',icon:'luz',g:'fp',initial:false},
   {id:'pergola',name:'Luzes da pérgula',room:'exterior',type:'light',icon:'luz',g:'fp',initial:false},
-  {id:'portao-entrada',name:'Portão de entrada',room:'exterior',type:'cover',icon:'portao',g:'m',initial:false},
-  {id:'rega',name:'Rega do relvado',room:'exterior',type:'switch',icon:'agua',g:'f',initial:false},
-  {id:'piscina-luz',name:'Luz da piscina',room:'piscina',type:'light',icon:'luz',g:'f',initial:false,colors:'poolColor'},
+  {id:'portao-entrada',name:'Portão de entrada',short:'Portão',room:'exterior',type:'cover',icon:'portao',g:'m',initial:false},
+  {id:'rega',name:'Rega',room:'exterior',type:'switch',icon:'agua',g:'f',initial:false},
+  {id:'piscina-luz',name:'Luz da piscina',short:'Piscina',room:'piscina',type:'light',icon:'luz',g:'f',initial:false,colors:'poolColor'},
   {id:'cobertura',name:'Cobertura da piscina',room:'piscina',type:'cover',icon:'piscina',g:'f',initial:true},
 ];
 const byId = Object.fromEntries(devices.map(device => [device.id, device]));
@@ -92,11 +84,11 @@ const scenes=[
     s.night=true;setAll(s,shutters,false);setAll(s,['piscina-luz','cobertura','pergola','exterior-luz','sala-luz','rgb'],true);s.poolColor='#a77bff';s.color='#ff739e';
   }},
   {id:'night',name:'Boa noite',icon:'noite',detail:'Tudo fechado e alarme de noite',apply(s){
-    s.night=true;lightsOff(s);setAll(s,[...shutters,'tv','portao','portao-entrada','cobertura'],false);
+    s.night=true;lightsOff(s);setAll(s,[...shutters,'tv','portao','portao-entrada','cobertura','rega'],false);
     s.values.fechadura=true;s.door=false;s.alarm='night';
   }},
 ];
-const quickIds=['sala-luz','sala-estore','portao-entrada','piscina-luz'];
+const quickIds=['portao-entrada','piscina-luz','sala-estore'];
 const ambientColors=[['#ffc179','Âmbar'],['#9875ff','Lilás'],['#60caff','Azul'],['#ff739e','Rosa']];
 const poolColors=[['#3fd0ff','Azul'],['#36e2b4','Turquesa'],['#a77bff','Violeta'],['#fff4dc','Branco quente']];
 const alarmModes=[['off','Em casa','Alarme desarmado'],['night','Noite','Perímetro armado'],['away','Ausente','Alarme total armado']];
@@ -149,10 +141,8 @@ const route=()=>{
 
 // ---------- Energia simulada ----------
 function computeEnergy(){
-  const v=state.values,t=state.targets;
+  const v=state.values;
   let base=260+devices.filter(device=>device.type==='light'&&v[device.id]).length*14;
-  if(v.clima)base+=520+Math.max(0,24-t.clima)*55;
-  if(v['clima-suite'])base+=360+Math.max(0,24-t['clima-suite'])*40;
   if(v.tv)base+=110;
   if(v.rega)base+=60;
   if(v.cobertura)base+=750;
@@ -225,19 +215,23 @@ function home(){
   const lights=devices.filter(device=>device.type==='light'&&isOn(device.id)).length;
   const [,modeLabel]=alarmMode();
   const status=`${lights} ${lights===1?'luz acesa':'luzes acesas'} · alarme ${modeLabel.toLowerCase()} · ${energy.solar?kw(energy.solar)+' de sol':'bateria a '+state.batteryLevel+'%'}`;
+  const shortcut=id=>{
+    const device=byId[id],active=isOn(id);
+    return `<button class="tile shortcut" data-toggle="${id}" aria-pressed="${active}">${bubble(device.icon,active?(device.type==='light'?'warm':'green'):'')}<strong>${device.short}</strong><span>${statusText(device,active)}</span></button>`;
+  };
   return `${heading(state.night?'Boa noite':'Boa tarde',status)}
     ${section('Cenários',`<div class="tiles scenes big">${scenes.map(scene=>`<button class="tile scene" data-scene="${scene.id}" aria-pressed="${state.scene===scene.id}">${bubble(scene.icon,'lilac')}<strong>${scene.name}</strong><span>${scene.detail}</span></button>`).join('')}</div>`)}
-    ${section('Favoritos',group(quickIds.map(id=>byId[id]),true),'<a class="text-link" href="#divisoes">Todas as divisões</a>')}`;
+    ${section('Atalhos',`<div class="tiles shortcuts">${quickIds.map(shortcut).join('')}</div>`)}`;
 }
 function roomView(room){
   if(room){
     const list=devices.filter(device=>device.room===room.id);
     return `<a class="text-link back" href="#divisoes">${icon('back',16)} Divisões</a>${heading(room.name,floors.find(([id])=>id===room.floor)[1])}
-      ${group(list)}`;
+      ${group(list)}${room.id==='entrada'?`<div class="group">${row(bubble('porta',state.door?'warm':''),'Porta da entrada',state.door?'Aberta':'Fechada',`<button class="action" data-event="door">${state.door?'Fechar':'Abrir'}</button>`)}</div>`:''}`;
   }
   return `${heading('Divisões','Escolhe uma divisão e a casa aproxima-se.')}
     ${floors.map(([floor,label])=>section(label,`<div class="tiles">${rooms.filter(item=>item.floor===floor).map(item=>{
-      const list=devices.filter(device=>device.room===item.id&&device.type!=='info');
+      const list=devices.filter(device=>device.room===item.id);
       const active=list.filter(device=>isOn(device.id)&&!['cover','lock','valve'].includes(device.type)).length;
       return `<a class="tile room" href="#divisoes/${item.id}">${bubble(item.icon,active?'warm':'')}<strong>${item.name}</strong><span>${active?`${active} ${active===1?'ligado':'ligados'}`:`${list.length} ${list.length===1?'controlo':'controlos'}`}</span></a>`;
     }).join('')}</div>`)).join('')}`;
@@ -261,7 +255,7 @@ function security(){
     </div>`)}
     ${camera}
     ${state.flood?section('Sensor de inundação',`<div class="group">${row(bubble('agua','warm'),'Água na lavandaria','A válvula fechou sozinha','<button class="action" data-resolve="flood">Resolver</button>')}</div>`):''}
-    ${section('Avisos',eventList(state.events.filter(event=>event.alert).slice(0,4),'Arma o alarme e experimenta um sensor.'))}`;
+    ${state.events.some(event=>event.alert)?section('Avisos',eventList(state.events.filter(event=>event.alert).slice(0,3),'')):''}`;
 }
 function flowDiagram(e){
   const tone={solar:'#e0a32b',grid:'#6c7f99',battery:'#2f9e6e'};
@@ -289,7 +283,7 @@ function energy(){
   const samples=[18.4,21.6,15.2,22.8,24.1,19.7,state.night?23.4:14.2];
   return `${heading('Energia','A casa usa primeiro o sol, depois a bateria.')}
     <div class="group chart-panel">${flowDiagram(e)}</div>
-    ${group(['carregador','bateria'].map(id=>byId[id]),true)}
+    ${group([byId.carregador],true)}
     ${section('Últimos 7 dias',`<div class="group chart-panel"><p>Produção solar · kWh</p><div class="chart">
       ${samples.map((value,i)=>`<div class="bar-col" aria-label="${number(value)} kWh"><span class="bar ${i===6?'today':''}" style="--height:${value/26*100}%" title="${number(value)} kWh"></span><span>${['Seg','Ter','Qua','Qui','Sex','Sáb','Hoje'][i]}</span></div>`).join('')}
     </div></div>`)}`;
