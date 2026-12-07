@@ -40,7 +40,7 @@ Depois abre http://127.0.0.1:8080/. Em iPad e ecrãs táteis, usa o link direto 
 1. Abre a demo e toca em **Começar a explorar**.
 2. Num iPad ou computador, vê a app e a maquete lado a lado. Em telemóveis, a casa fica por cima dos controlos e a app desliza abaixo.
 3. Usa **Exterior**, **Rés-do-chão** e **1.º andar** para mostrar cada piso. Toca no relógio para passar a noite: os estores fecham e o jardim acende.
-4. Experimenta os cenários **Festa na piscina** e **Cinema**. Em **Segurança**, toca à campainha e abre o portão ao estafeta, ou simula fumo e uma fuga de água.
+4. Experimenta os cenários **Festa na piscina** e **Cinema**. Em **Segurança**, toca à campainha e abre o portão ao estafeta, ou simula movimento e uma fuga de água.
 5. Para um aviso de intrusão, escolhe **Ausente** e liga uma luz diretamente na maquete.
 6. Usa **Repor demonstração** entre visitantes. O botão de ecrã inteiro aparece quando o navegador disponibiliza essa função.
 
@@ -49,7 +49,7 @@ Depois abre http://127.0.0.1:8080/. Em iPad e ecrãs táteis, usa o link direto 
 - Moradia de dois pisos com 11 zonas: sala, cozinha, escritório, entrada, garagem, lavandaria e técnica, suite, quarto, casa de banho, jardim e piscina.
 - Iluminação, fita LED com cor, estores, cortinas, pérgula bioclimática, portões, fechadura, climatização por divisão, piso radiante, toalheiro, televisão e áudio multi-room.
 - Piscina com cobertura motorizada, filtração, aquecimento e iluminação com cor. Rega do relvado e rega gota a gota dos canteiros.
-- Alarme com três modos, videoporteiro, três câmaras, detetor de fumo, sensor de inundação com válvula de corte e sirene.
+- Alarme com três modos, videoporteiro, câmara do jardim e sensor de inundação com válvula de corte.
 - Energia: painéis solares, bateria doméstica, carregador do carro com excedente solar e tarifa bi-horária. Os valores são fictícios.
 - As imagens das câmaras são geradas a partir da maquete. Os sensores são acionados pelo visitante.
 - Os avisos aparecem dentro da app simulada. Numa instalação real, as notificações dependem do dispositivo, da integração e da automatização configurada.
