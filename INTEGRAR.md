@@ -21,16 +21,16 @@ Num editor que permita adicionar HTML, coloca este bloco na página de demonstra
 ></iframe>
 ```
 
-Se preferires alojar a demo no mesmo domínio do teu site, publica a pasta `dist` inteira, incluindo `vendor`, numa rota como `/experimentar/`. O ponto de entrada é `dist/index.html`. Os ficheiros JavaScript e as imagens usam caminhos relativos. O servidor deve servir `.js` como JavaScript e `.svg` como SVG.
+Se preferires alojar a demo no mesmo domínio do teu site, publica esta pasta inteira, incluindo `vendor`, numa rota como `/experimentar/`. O ponto de entrada é `index.html`. Os ficheiros JavaScript e as imagens usam caminhos relativos. O servidor deve servir `.js` como JavaScript e `.svg` como SVG.
 
 ## Rever e editar no PC
 
-Abre esta pasta no VS Code. `dist/app.js` contém os estados e controlos simulados. `dist/house.js` contém a maquete, a iluminação e as animações. `dist/styles.css` define a apresentação nos diferentes ecrãs. A pasta `vendor` contém o Three.js e a respetiva licença.
+Abre esta pasta no VS Code. `app.js` contém as divisões, os equipamentos, os cenários e a energia simulada. `house.js` contém a moradia 3D, a iluminação de dia e de noite e as animações. `styles.css` define a apresentação nos diferentes ecrãs. A pasta `vendor` contém o Three.js e a respetiva licença.
 
 Com Python instalado, abre um terminal nesta pasta e corre:
 
 ```powershell
-py -m http.server 8080 --bind 127.0.0.1 --directory dist
+py -m http.server 8080 --bind 127.0.0.1
 ```
 
 Depois abre http://127.0.0.1:8080/. Em iPad e ecrãs táteis, usa o link direto para dar mais espaço à demo.
@@ -39,15 +39,19 @@ Depois abre http://127.0.0.1:8080/. Em iPad e ecrãs táteis, usa o link direto 
 
 1. Abre a demo e toca em **Começar a explorar**.
 2. Num iPad ou computador, vê a app e a maquete lado a lado. Em telemóveis, a casa fica por cima dos controlos e a app desliza abaixo.
-3. Mostra uma divisão, o zoom, os estores ou o cenário Cinema. Para o aviso, ativa **Ausente** e liga uma luz apagada diretamente na maquete.
-4. Usa **Repor demonstração** entre visitantes. O botão de ecrã inteiro aparece quando o navegador disponibiliza essa função.
+3. Usa **Exterior**, **Rés-do-chão** e **1.º andar** para mostrar cada piso. Toca no relógio para passar a noite: os estores fecham e o jardim acende.
+4. Experimenta os cenários **Festa na piscina** e **Cinema**. Em **Segurança**, toca à campainha e abre o portão ao estafeta, ou simula fumo e uma fuga de água.
+5. Para um aviso de intrusão, escolhe **Ausente** e liga uma luz diretamente na maquete.
+6. Usa **Repor demonstração** entre visitantes. O botão de ecrã inteiro aparece quando o navegador disponibiliza essa função.
 
 ## O que a demo representa
 
-- Luzes, estores, portão, climatização, televisão e termoacumulador representam equipamentos com as respetivas integrações compatíveis.
-- A rega representa o comando de uma zona de um controlador compatível, por exemplo Rain Bird.
-- A produção solar representa leituras de um inversor integrado. O gráfico e a potência são fictícios.
-- A vista de câmara é gerada a partir da maquete e a deteção é acionada pelo visitante.
+- Moradia de dois pisos com 11 zonas: sala, cozinha, escritório, entrada, garagem, lavandaria e técnica, suite, quarto, casa de banho, jardim e piscina.
+- Iluminação, fita LED com cor, estores, cortinas, pérgula bioclimática, portões, fechadura, climatização por divisão, piso radiante, toalheiro, televisão e áudio multi-room.
+- Piscina com cobertura motorizada, filtração, aquecimento e iluminação com cor. Rega do relvado e rega gota a gota dos canteiros.
+- Alarme com três modos, videoporteiro, três câmaras, detetor de fumo, sensor de inundação com válvula de corte e sirene.
+- Energia: painéis solares, bateria doméstica, carregador do carro com excedente solar e tarifa bi-horária. Os valores são fictícios.
+- As imagens das câmaras são geradas a partir da maquete. Os sensores são acionados pelo visitante.
 - Os avisos aparecem dentro da app simulada. Numa instalação real, as notificações dependem do dispositivo, da integração e da automatização configurada.
 
 Documentação de referência:
